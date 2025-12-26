@@ -1,0 +1,247 @@
+export interface Product {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  price: number;
+  originalPrice?: number;
+  images: string[];
+  category: string;
+  collection?: string;
+  variants: ProductVariant[];
+  features: string[];
+  sizeGuide: Record<string, { chest: string; length: string }>;
+  inStock: boolean;
+}
+
+export interface ProductVariant {
+  id: string;
+  size: string;
+  color: string;
+  colorCode: string;
+  stock: number;
+  sku: string;
+}
+
+export const PRODUCTS: Product[] = [
+  {
+    id: '1',
+    name: 'T-Shirt Classic',
+    slug: 'tshirt-scpncq-classic',
+    description: 'Le t-shirt emblématique de la marque SCPNCQ. Coupe moderne et confortable, parfait pour exprimer votre détermination au quotidien.',
+    price: 25.,
+    originalPrice:,
+    images: [
+      'https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg',
+      'https://images.pexels.com/photos/1449824/pexels-photo-1449824.jpeg',
+      'https://images.pexels.com/photos/1040881/pexels-photo-1040881.jpeg'
+    ],
+    category: 'T-Shirts',
+    collection: 'classique',
+    variants: [
+      { id: 'v1', size: 'S', color: 'Noir', colorCode: '#000000', stock: 5, sku: 'SCPNCQ-TS-001-S-BK' },
+      { id: 'v2', size: 'M', color: 'Noir', colorCode: '#000000', stock: 8, sku: 'SCPNCQ-TS-001-M-BK' },
+      { id: 'v3', size: 'L', color: 'Noir', colorCode: '#000000', stock: 3, sku: 'SCPNCQ-TS-001-L-BK' },
+      { id: 'v4', size: 'XL', color: 'Noir', colorCode: '#000000', stock: 0, sku: 'SCPNCQ-TS-001-XL-BK' },
+      { id: 'v5', size: 'S', color: 'Blanc', colorCode: '#FFFFFF', stock: 6, sku: 'SCPNCQ-TS-001-S-WH' },
+      { id: 'v6', size: 'M', color: 'Blanc', colorCode: '#FFFFFF', stock: 4, sku: 'SCPNCQ-TS-001-M-WH' },
+      { id: 'v7', size: 'L', color: 'Blanc', colorCode: '#FFFFFF', stock: 7, sku: 'SCPNCQ-TS-001-L-WH' },
+      { id: 'v8', size: 'XL', color: 'Blanc', colorCode: '#FFFFFF', stock: 2, sku: 'SCPNCQ-TS-001-XL-WH' }
+    ],
+    features: [
+      '100% Coton biologique',
+      'Coupe moderne ajustée',
+      'Col rond renforcé',
+      'Impression haute qualité',
+      'Lavable en machine'
+    ],
+    sizeGuide: {
+      'S': { chest: '86-91', length: '66' },
+      'M': { chest: '96-101', length: '69' },
+      'L': { chest: '106-111', length: '72' },
+      'XL': { chest: '116-121', length: '75' }
+    },
+    inStock: true
+  },
+  {
+    id: '2',
+    name: 'Hoodie ghotam',
+    slug: 'hoodie-street-culture',
+    description: 'Hoodie premium de la collection Street Culture. Matière douce et chaude, parfait pour les soirées fraîches de La Réunion.',
+    price: 59.99,
+    images: [
+      'https://images.pexels.com/photos/1449824/pexels-photo-1449824.jpeg',
+      'https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg'
+    ],
+    category: 'Ghotam',
+    collection: 'Street Culture',
+    variants: [
+      { id: 'v9', size: 'M', color: 'Noir', colorCode: '#000000', stock: 4, sku: 'SCPNCQ-HD-002-M-BK' },
+      { id: 'v10', size: 'L', color: 'Noir', colorCode: '#000000', stock: 6, sku: 'SCPNCQ-HD-002-L-BK' },
+      { id: 'v11', size: 'XL', color: 'Noir', colorCode: '#000000', stock: 2, sku: 'SCPNCQ-HD-002-XL-BK' },
+      { id: 'v12', size: 'M', color: 'Marine', colorCode: '#1e3a8a', stock: 3, sku: 'SCPNCQ-HD-002-M-NV' },
+      { id: 'v13', size: 'L', color: 'Marine', colorCode: '#1e3a8a', stock: 5, sku: 'SCPNCQ-HD-002-L-NV' }
+    ],
+    features: [
+      '80% Coton, 20% Polyester',
+      'Capuche doublée',
+      'Poche kangourou',
+      'Impression sérigraphie',
+      'Coupe unisexe'
+    ],
+    sizeGuide: {
+      'M': { chest: '106-111', length: '69' },
+      'L': { chest: '116-121', length: '72' },
+      'XL': { chest: '126-131', length: '75' }
+    },
+    inStock: true
+  },
+  {
+    id: '3',
+    name: 'T-Shirt Limited Edition',
+    slug: 'tshirt-limited-edition',
+    description: 'Édition limitée exclusive SCPNCQ. Design unique, quantité limitée. Pour les vrais connaisseurs du streetwear réunionnais.',
+    price: 39.99,
+    images: [
+      'https://images.pexels.com/photos/1040881/pexels-photo-1040881.jpeg',
+      'https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg'
+    ],
+    category: 'T-Shirts',
+    collection: 'Limited Edition',
+    variants: [
+      { id: 'v14', size: 'S', color: 'Noir', colorCode: '#000000', stock: 0, sku: 'SCPNCQ-TS-003-S-BK' },
+      { id: 'v15', size: 'M', color: 'Noir', colorCode: '#000000', stock: 1, sku: 'SCPNCQ-TS-003-M-BK' },
+      { id: 'v16', size: 'L', color: 'Noir', colorCode: '#000000', stock: 2, sku: 'SCPNCQ-TS-003-L-BK' }
+    ],
+    features: [
+      '100% Coton premium',
+      'Design exclusif limité',
+      'Numérotation unique',
+      'Certificat d\'authenticité',
+      'Packaging collector'
+    ],
+    sizeGuide: {
+      'S': { chest: '86-91', length: '66' },
+      'M': { chest: '96-101', length: '69' },
+      'L': { chest: '106-111', length: '72' }
+    },
+    inStock: false
+  },
+  {
+    id: '4',
+    name: 'Sweat SCPNCQ Motivation',
+    slug: 'sweat-scpncq-motivation',
+    description: 'Sweat de la collection Motivation. Message inspirant, confort optimal. Pour ceux qui n\'abandonnent jamais.',
+    price: 49.99,
+    images: [
+      'https://images.pexels.com/photos/1449824/pexels-photo-1449824.jpeg'
+    ],
+    category: 'Sweats',
+    collection: 'Essentials',
+    variants: [
+      { id: 'v17', size: 'M', color: 'Gris', colorCode: '#6b7280', stock: 7, sku: 'SCPNCQ-SW-004-M-GR' },
+      { id: 'v18', size: 'L', color: 'Gris', colorCode: '#6b7280', stock: 5, sku: 'SCPNCQ-SW-004-L-GR' },
+      { id: 'v19', size: 'XL', color: 'Gris', colorCode: '#6b7280', stock: 3, sku: 'SCPNCQ-SW-004-XL-GR' }
+    ],
+    features: [
+      '70% Coton, 30% Polyester',
+      'Molleton gratté intérieur',
+      'Col rond côtelé',
+      'Impression flocage',
+      'Coupe décontractée'
+    ],
+    sizeGuide: {
+      'M': { chest: '106-111', length: '66' },
+      'L': { chest: '116-121', length: '69' },
+      'XL': { chest: '126-131', length: '72' }
+    },
+    inStock: true
+  },
+  {
+    id: '5',
+    name: 'T-Shirt SCPNCQ Solidarité',
+    slug: 'tshirt-scpncq-solidarite',
+    description: 'T-shirt de la collection Solidarité. Unis par nos différences, forts ensemble. Message d\'unité et de partage.',
+    price: 32.99,
+    images: [
+      'https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg'
+    ],
+    category: 'T-Shirts',
+    collection: 'Street Culture',
+    variants: [
+      { id: 'v20', size: 'S', color: 'Blanc', colorCode: '#FFFFFF', stock: 8, sku: 'SCPNCQ-TS-005-S-WH' },
+      { id: 'v21', size: 'M', color: 'Blanc', colorCode: '#FFFFFF', stock: 6, sku: 'SCPNCQ-TS-005-M-WH' },
+      { id: 'v22', size: 'L', color: 'Blanc', colorCode: '#FFFFFF', stock: 4, sku: 'SCPNCQ-TS-005-L-WH' },
+      { id: 'v23', size: 'S', color: 'Rouge', colorCode: '#dc2626', stock: 5, sku: 'SCPNCQ-TS-005-S-RD' },
+      { id: 'v24', size: 'M', color: 'Rouge', colorCode: '#dc2626', stock: 3, sku: 'SCPNCQ-TS-005-M-RD' }
+    ],
+    features: [
+      '100% Coton bio équitable',
+      'Teinture écologique',
+      'Message solidaire',
+      'Coupe moderne',
+      'Résistant au lavage'
+    ],
+    sizeGuide: {
+      'S': { chest: '86-91', length: '66' },
+      'M': { chest: '96-101', length: '69' },
+      'L': { chest: '106-111', length: '72' }
+    },
+    inStock: true
+  },
+  {
+    id: '6',
+    name: 'Hoodie SCPNCQ Ambition',
+    slug: 'hoodie-scpncq-ambition',
+    description: 'Hoodie de la collection Ambition. Viser toujours plus haut, dépasser ses limites. Pour les conquérants.',
+    price: 64.99,
+    images: [
+      'https://images.pexels.com/photos/1040881/pexels-photo-1040881.jpeg'
+    ],
+    category: 'Hoodies',
+    collection: 'Limited Edition',
+    variants: [
+      { id: 'v25', size: 'M', color: 'Noir', colorCode: '#000000', stock: 2, sku: 'SCPNCQ-HD-006-M-BK' },
+      { id: 'v26', size: 'L', color: 'Noir', colorCode: '#000000', stock: 1, sku: 'SCPNCQ-HD-006-L-BK' },
+      { id: 'v27', size: 'XL', color: 'Noir', colorCode: '#000000', stock: 0, sku: 'SCPNCQ-HD-006-XL-BK' }
+    ],
+    features: [
+      '85% Coton, 15% Polyester',
+      'Capuche premium',
+      'Broderie 3D',
+      'Finitions haut de gamme',
+      'Édition numérotée'
+    ],
+    sizeGuide: {
+      'M': { chest: '106-111', length: '69' },
+      'L': { chest: '116-121', length: '72' },
+      'XL': { chest: '126-131', length: '75' }
+    },
+    inStock: true
+  }
+];
+
+export function getProductById(id: string): Product | undefined {
+  return PRODUCTS.find(p => p.id === id);
+}
+
+export function getProductsByCategory(category: string): Product[] {
+  return PRODUCTS.filter(p => p.category === category);
+}
+
+export function getProductsByCollection(collection: string): Product[] {
+  return PRODUCTS.filter(p => p.collection === collection);
+}
+
+export function getFeaturedProducts(): Product[] {
+  return PRODUCTS.slice(0, 3);
+}
+
+export function getRelatedProducts(productId: string, limit: number = 2): Product[] {
+  const product = getProductById(productId);
+  if (!product) return [];
+  
+  return PRODUCTS
+    .filter(p => p.id !== productId && (p.category === product.category || p.collection === product.collection))
+    .slice(0, limit);
+}
